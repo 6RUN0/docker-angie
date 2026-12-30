@@ -10,6 +10,15 @@ itself. The build number increments when the same Angie version is repackaged
 
 ## [Unreleased]
 
+### Fixed
+
+- [Angie 1.12.8](https://en.angie.software/angie/docs/oss_changes/#angie-1-12-8)
+  fixes a worker crash when closing HTTP/2 connections with active requests.
+
+### Changed
+
+- All images include Console Light 1.9.1. Alpine images use Alpine 3.25.
+
 ## [1.12.7-build1] - 2026-12-24
 
 ### Security

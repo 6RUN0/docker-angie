@@ -2,7 +2,7 @@
 # Mirror-override checks for both base Dockerfiles: an unreachable mirror must
 # fail the build at the first package-manager call, loudly and with the mirror
 # URL in the error. Pins two facts the Dockerfiles do not show: apk-tools 3 (the
-# alpine:3.24 base) refuses an unavailable repository by itself unless given
+# alpine:3.25 base) refuses an unavailable repository by itself unless given
 # --force-missing-repositories (apk-tools 2 went on with a WARNING and failed
 # later, at package selection), while apt-get update does so only with
 # APT::Update::Error-Mode=any (without it: exit 0 with W: lines, and only the

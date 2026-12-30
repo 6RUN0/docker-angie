@@ -426,8 +426,8 @@ Kubernetes и голый runc - нет. Поэтому `listen 443` в непр�
 
 | Аргумент | По умолчанию | Описание |
 |---|---|---|
-| `ANGIE_VERSION` | `1.12.7` | Версия ядра Angie и модулей; закреплена оператором `=~` в apk (Alpine) или сведена к одной точной версии пакета через `apt-cache madison` (Debian). Теги выпуска обязаны с ней совпадать. |
-| `ANGIE_CONSOLE_VERSION` | `1.9.0` | Версия пакета Console Light; у него свой цикл выпусков. |
+| `ANGIE_VERSION` | `1.12.8` | Версия ядра Angie и модулей; закреплена оператором `=~` в apk (Alpine) или сведена к одной точной версии пакета через `apt-cache madison` (Debian). Теги выпуска обязаны с ней совпадать. |
+| `ANGIE_CONSOLE_VERSION` | `1.9.1` | Версия пакета Console Light; у него свой цикл выпусков. |
 | `IMAGE_VERSION` | `dev` | Значение метки `org.opencontainers.image.version`, тег образа без суффикса варианта. |
 | `VCS_REF` | пусто | Коммит источника в метке `org.opencontainers.image.revision`. |
 
@@ -452,7 +452,7 @@ Kubernetes и голый runc - нет. Поэтому `listen 443` в непр�
 
 | Аргумент | По умолчанию | Описание |
 |---|---|---|
-| `ALPINE_BASE_IMAGE` | `alpine:3.24`, закреплён по digest | Базовый образ. |
+| `ALPINE_BASE_IMAGE` | `alpine:3.25`, закреплён по digest | Базовый образ. |
 | `ALPINE_MIRROR` | `https://dl-cdn.alpinelinux.org/alpine` | Зеркало пакетов Alpine. `/etc/apk/repositories` пишется заново: `main` и `community` ветки базового образа на этом зеркале плюс репозиторий из `ANGIE_MIRROR`. Недоступный адрес роняет первый же `apk`. |
 
 ### Только Debian (`debian/Dockerfile`)

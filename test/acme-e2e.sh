@@ -24,7 +24,7 @@ if (set -o pipefail) 2>/dev/null; then set -o pipefail; fi
 
 IMAGE="${IMAGE:?set IMAGE=<image:tag>}"
 PORT="${PORT:-80}"
-PEBBLE_IMAGE="${PEBBLE_IMAGE:-ghcr.io/letsencrypt/pebble:2.10.1@sha256:ddf230642b1a584f519f32e347de1b05a6e4c1f6c35c1863b33effeab5f78199}"
+PEBBLE_IMAGE="${PEBBLE_IMAGE:-ghcr.io/letsencrypt/pebble:2.10.3@sha256:0c81f05db371f436c97fb894bd6d2ab8fc9c8e2ce40f8bef8a8e15941bcd75ef}"
 
 # The domain is ordered from the CA, so it must resolve FROM the pebble
 # container. Docker's embedded DNS resolves it by network alias, which needs a

@@ -2,7 +2,7 @@
 # ANGIE_SIGNING_KEY_URL / ANGIE_SIGNING_KEY are a public signing-key URL and the
 # keyring path baked into the image, not secrets; the BuildKit check only flags
 # the "KEY" substring heuristically, so skip it for this build.
-ARG DEBIAN_BASE_IMAGE=debian:trixie-slim@sha256:62bd423aeee912639ca8ee681c2b762cb3e25137e0a92b20be455898a9f034ad
+ARG DEBIAN_BASE_IMAGE=debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 # Base is pinned via the ARG default (debian:trixie-slim, by digest); hadolint
 # < 2.13 does not resolve ARG defaults and false-flags DL3006 on this FROM.
@@ -36,9 +36,9 @@ ARG ANGIE_SIGNING_KEY_SHA256="06ef4d35c4f3cf1dfa2dc37751bdd51a95a5fb64390ac11f60
 ARG ANGIE_SOURCE_LIST="/etc/apt/sources.list.d/angie.sources"
 # Angie version pinned into the image. Bump via the upstream-check workflow PR;
 # release tags (vX.Y.Z-buildN) must match this value (enforced in release.yml).
-ARG ANGIE_VERSION=1.12.7
+ARG ANGIE_VERSION=1.12.8
 # Console Light has its own release cycle, separate from the server.
-ARG ANGIE_CONSOLE_VERSION=1.9.0
+ARG ANGIE_CONSOLE_VERSION=1.9.1
 
 # The angie web server https://angie.software
 # with the modules:

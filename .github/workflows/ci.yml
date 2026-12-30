@@ -18,8 +18,8 @@ jobs:
         # different findings than developers run locally (e.g. SC2015), making
         # the lint gate non-reproducible. Verify the download by checksum.
         env:
-          SC_VERSION: v0.11.0
-          SC_SHA256: 8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
+          SC_VERSION: v0.12.0
+          SC_SHA256: 28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
         run: |
           curl -fsSL -o sc.tar.xz "https://github.com/koalaman/shellcheck/releases/download/${SC_VERSION}/shellcheck-${SC_VERSION}.linux.x86_64.tar.xz"
           echo "${SC_SHA256}  sc.tar.xz" | sha256sum -c -
@@ -36,8 +36,8 @@ jobs:
         # Same pinning as shellcheck: a checksum-verified release, so the link
         # gate runs the version developers run locally.
         env:
-          LYCHEE_VERSION: v0.24.2
-          LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+          LYCHEE_VERSION: v0.25.0
+          LYCHEE_SHA256: 740b9737c542a8fb3f78e1c56542b72963b510c7183c2af15730d6f050d6481f
         run: |
           curl -fsSL -o lychee.tar.gz "https://github.com/lycheeverse/lychee/releases/download/lychee-${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
           echo "${LYCHEE_SHA256}  lychee.tar.gz" | sha256sum -c -
@@ -46,7 +46,7 @@ jobs:
           lychee --version
       - name: lychee (local links and anchors, offline)
         run: make lint-docs-local-links
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: gixy (config security lint)
         run: make lint-config
       - name: hadolint (alpine)
@@ -82,7 +82,7 @@ jobs:
           tags: angie-${{ matrix.variant }}:test
           cache-from: type=gha,scope=${{ matrix.variant }}
           cache-to: type=gha,mode=max,scope=${{ matrix.variant }}
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: matrix.variant == 'alpine'
         with:
           # One-shot `uvx gixy`; caching is pointless and only adds a

@@ -425,8 +425,8 @@ everything else keeps the Dockerfile default.
 
 | Argument | Default | Description |
 |---|---|---|
-| `ANGIE_VERSION` | `1.12.7` | Angie core and module version, pinned with apk `=~` (Alpine) or resolved to one exact package version with `apt-cache madison` (Debian). Release tags must match it. |
-| `ANGIE_CONSOLE_VERSION` | `1.9.0` | Console Light package version; it has its own release cycle. |
+| `ANGIE_VERSION` | `1.12.8` | Angie core and module version, pinned with apk `=~` (Alpine) or resolved to one exact package version with `apt-cache madison` (Debian). Release tags must match it. |
+| `ANGIE_CONSOLE_VERSION` | `1.9.1` | Console Light package version; it has its own release cycle. |
 | `IMAGE_VERSION` | `dev` | Value of the `org.opencontainers.image.version` label, the image tag without the variant suffix. |
 | `VCS_REF` | empty | Source commit in the `org.opencontainers.image.revision` label. |
 
@@ -451,7 +451,7 @@ each target, so changing them does not invalidate the shared `runtime` stage. Re
 
 | Argument | Default | Description |
 |---|---|---|
-| `ALPINE_BASE_IMAGE` | `alpine:3.24` pinned by digest | Base image. |
+| `ALPINE_BASE_IMAGE` | `alpine:3.25` pinned by digest | Base image. |
 | `ALPINE_MIRROR` | `https://dl-cdn.alpinelinux.org/alpine` | Alpine package mirror. `/etc/apk/repositories` is written from scratch: `main` and `community` of the base branch on this mirror plus the `ANGIE_MIRROR` repository. An unreachable URL fails the first `apk`. |
 
 ### Debian only (`debian/Dockerfile`)

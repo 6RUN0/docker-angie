@@ -2,9 +2,9 @@
 # ANGIE_SIGNING_KEY_URL / ANGIE_SIGNING_KEY are a public signing-key URL and the
 # keyring path baked into the image, not secrets; the BuildKit check only flags
 # the "KEY" substring heuristically, so skip it for this build.
-ARG ALPINE_BASE_IMAGE=alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+ARG ALPINE_BASE_IMAGE=alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
-# Base is pinned via the ARG default (alpine:3.24, by digest); hadolint < 2.13
+# Base is pinned via the ARG default (alpine:3.25, by digest); hadolint < 2.13
 # does not resolve ARG defaults and false-flags DL3006 on this FROM.
 # hadolint ignore=DL3006
 FROM ${ALPINE_BASE_IMAGE} AS runtime
@@ -30,9 +30,9 @@ ARG ANGIE_SIGNING_KEY="/etc/apk/keys/angie-signing.rsa"
 ARG ANGIE_SIGNING_KEY_SHA256="180802f4ce816e61d9f9e325566b10f4e6c175215dddcb1aaf2185c4ab01e376"
 # Angie version pinned into the image. Bump via the upstream-check workflow PR;
 # release tags (vX.Y.Z-buildN) must match this value (enforced in release.yml).
-ARG ANGIE_VERSION=1.12.7
+ARG ANGIE_VERSION=1.12.8
 # Console Light has its own release cycle, separate from the server.
-ARG ANGIE_CONSOLE_VERSION=1.9.0
+ARG ANGIE_CONSOLE_VERSION=1.9.1
 
 # The angie web server https://angie.software
 # with the modules:
@@ -109,7 +109,7 @@ RUN set -eux; \
   rm -rf /data/tmp/*; \
   # Strip setuid/setgid image-wide (CIS Docker Benchmark 4.8). Hardening, not a
   # fix: no such file helps the runtime uid and root has no password, but a
-  # future base image must not bring one that does. alpine:3.24 has none; the
+  # future base image must not bring one that does. alpine:3.25 has none; the
   # line keeps both Dockerfiles in step.
   find / -xdev -type f \( -perm -4000 -o -perm -2000 \) -exec chmod a-s {} +
 
